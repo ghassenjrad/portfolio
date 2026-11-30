@@ -51,6 +51,10 @@ export const en = {
     context: 'Context',
     highlights: 'Highlights',
     stack: 'Stack',
+    kind: { 'work-study': 'work-study', internship: 'internship' },
+  },
+  about: {
+    photoAlt: 'Portrait of Ghassen Jrad, smiling, on a terrace',
   },
   projects: {
     intro: 'A selection of projects from industry, a research lab and engineering school.',

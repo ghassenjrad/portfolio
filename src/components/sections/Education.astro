@@ -1,0 +1,31 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { type Locale, useTranslations } from '@/i18n';
+import { getEducation } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const schools = await getEducation();
+---
+
+<Section id="education" eyebrow="education" title={t.sections.education}>
+  <ol class="space-y-8">
+    {schools.map(({ data }) => (
+      <li class="grid gap-1 sm:grid-cols-4 sm:gap-6" data-reveal>
+        <p class="font-mono text-xs leading-7 text-muted tabular-nums">
+          <time datetime={String(data.years.start)}>{data.years.start}</time> →{' '}
+          <time datetime={String(data.years.end)}>{data.years.end}</time>
+        </p>
+        <div class="sm:col-span-3">
+          <h3 class="font-semibold text-fg">{data.school}</h3>
+          <p class="mt-1 leading-7 text-fg">{data.degree[locale]}</p>
+          <p class="text-sm text-muted">{data.location[locale]}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>

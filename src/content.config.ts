@@ -18,8 +18,8 @@ const localizedList = z
 /** Year-month, e.g. "2025-10". */
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'expected YYYY-MM');
 const period = z
-  .object({ start: yearMonth, end: yearMonth.nullable() })
-  .refine((p) => p.end === null || p.end >= p.start, { error: 'end must not precede start' });
+  .object({ start: yearMonth, end: yearMonth })
+  .refine((p) => p.end >= p.start, { error: 'end must not precede start' });
 
 const profile = defineCollection({
   loader: file('src/content/profile.yaml'),

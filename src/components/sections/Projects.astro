@@ -1,0 +1,44 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+import BadgeList from '@/components/ui/BadgeList.astro';
+import Section from '@/components/ui/Section.astro';
+import { type Locale, projectPath, useTranslations } from '@/i18n';
+import { getProjects } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const projects = await getProjects();
+---
+
+<Section id="projects" eyebrow="projects" title={t.sections.projects} intro={t.projects.intro}>
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {projects.map(({ id, data }) => (
+      <li data-reveal>
+        <article class="group relative flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-colors hover:border-border-strong">
+          <p class="font-mono text-xs text-muted">{data.organization}</p>
+          <h3 class="mt-2 font-semibold text-fg">
+            {/* Stretched link: the whole card is clickable, with a single tab stop. */}
+            <a
+              href={projectPath(id, locale)}
+              class="after:absolute after:inset-0 after:rounded-lg group-hover:text-accent"
+            >
+              {data.title[locale]}
+            </a>
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-6 text-muted">{data.summary[locale]}</p>
+          <BadgeList items={data.stack.slice(0, 4)} label={t.projects.stack} class="mt-4" />
+          <ArrowUpRight
+            size={18}
+            aria-hidden="true"
+            class="absolute top-5 right-5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+          />
+        </article>
+      </li>
+    ))}
+  </ul>
+</Section>

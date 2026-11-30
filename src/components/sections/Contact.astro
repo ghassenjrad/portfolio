@@ -1,0 +1,41 @@
+---
+import BrandIcon from '@/components/ui/BrandIcon.astro';
+import EmailLink from '@/components/ui/EmailLink.astro';
+import Section from '@/components/ui/Section.astro';
+import { type Locale, useTranslations } from '@/i18n';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const socials = [
+  { name: 'linkedin', label: t.contact.linkedin, href: SITE.linkedin },
+  { name: 'github', label: t.contact.github, href: SITE.github },
+] as const;
+---
+
+<Section id="contact" eyebrow="contact" title={t.sections.contact} intro={t.contact.text}>
+  <div class="space-y-4" data-reveal>
+    <EmailLink label={t.contact.email} fallback={t.contact.emailFallback} />
+    <ul class="flex flex-wrap gap-x-6 gap-y-3">
+      {socials.map((social) => (
+        <li>
+          <a
+            href={social.href}
+            rel="me noopener"
+            class="inline-flex items-center gap-3 text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+          >
+            <span class="text-muted">
+              <BrandIcon name={social.name} size={18} />
+            </span>
+            {social.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

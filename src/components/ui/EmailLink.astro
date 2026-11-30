@@ -1,0 +1,43 @@
+---
+import Mail from '@lucide/astro/icons/mail';
+
+import { SITE } from '@/lib/site';
+
+interface Props {
+  label: string;
+  fallback: string;
+}
+
+const { label, fallback } = Astro.props;
+---
+
+<!--
+  The address never appears in clear in the HTML: it is stored reversed in data attributes and
+  turned into a mailto link on the client. Basic regex scrapers find nothing.
+-->
+<p class="flex items-center gap-3">
+  <Mail size={18} aria-hidden="true" class="shrink-0 text-muted" />
+  <span class="sr-only">{label} :</span>
+  <span data-email data-u={SITE.emailParts.user} data-d={SITE.emailParts.domain} class="text-muted">
+    {fallback}
+  </span>
+</p>
+
+<script>
+  const reverse = (value: string): string => [...value].reverse().join('');
+
+  for (const slot of document.querySelectorAll<HTMLElement>('[data-email]')) {
+    const user = slot.dataset['u'];
+    const domain = slot.dataset['d'];
+    if (user === undefined || domain === undefined) continue;
+
+    const address = `${reverse(user)}@${reverse(domain)}`;
+    const link = document.createElement('a');
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+    link.className =
+      'font-medium text-fg underline decoration-border-strong underline-offset-4 hover:decoration-accent';
+    slot.replaceChildren(link);
+    slot.classList.remove('text-muted');
+  }
+</script>

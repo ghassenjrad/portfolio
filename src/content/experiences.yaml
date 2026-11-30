@@ -5,8 +5,8 @@ geoptis:
   group: Groupe La Poste
   location: { fr: Paris, en: Paris }
   role:
-    fr: Développeur DevOps (alternance)
-    en: DevOps Developer (work-study)
+    fr: Développeur DevOps
+    en: DevOps Developer
   kind: work-study
   period: { start: 2025-10, end: 2026-09 }
   context:

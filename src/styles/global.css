@@ -58,7 +58,8 @@
   }
   .prose-content li::before {
     content: '';
-    @apply absolute top-3.5 left-0 h-px w-2.5 bg-accent;
+    @apply absolute left-0 h-px w-2.5 bg-accent;
+    top: 0.5lh; /* vertically centred on the first line, whatever the font size */
   }
   .prose-content strong {
     @apply font-semibold text-fg;
@@ -89,4 +90,42 @@
 
 @utility scrollbar-none {
   scrollbar-width: none;
+}
+
+/* Hero terminal prompt: typed once, caret blinks three times then stays. CSS only. */
+.prompt-typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: 6ch; /* "whoami" */
+}
+
+.prompt-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prompt-typing {
+    animation: typing 0.6s steps(6) 0.25s both;
+  }
+  .prompt-caret {
+    animation: caret 1s step-end 0.9s 3;
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
 }

@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+
+import photo from '@/assets/ghassen-jrad.jpg';
+import Section from '@/components/ui/Section.astro';
+import { type Locale, useTranslations } from '@/i18n';
+import { getProfile } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getProfile();
+---
+
+<Section id="about" eyebrow="about" title={t.sections.about}>
+  <div class="flex flex-col gap-8 sm:flex-row-reverse sm:items-start" data-reveal>
+    <div class="min-w-0 flex-1 space-y-4 leading-7 text-fg">
+      {profile.about[locale].map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+    <Picture
+      src={photo}
+      alt={t.about.photoAlt}
+      widths={[160, 320, 480]}
+      sizes="(min-width: 640px) 10rem, 8rem"
+      formats={['avif', 'webp']}
+      quality={70}
+      class="size-32 shrink-0 rounded-lg border border-border object-cover sm:size-40"
+    />
+  </div>
+</Section>

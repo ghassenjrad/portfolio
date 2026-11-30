@@ -1,0 +1,27 @@
+---
+import BadgeList from '@/components/ui/BadgeList.astro';
+import Section from '@/components/ui/Section.astro';
+import { type Locale, useTranslations } from '@/i18n';
+import { getSkills } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const groups = await getSkills();
+---
+
+<Section id="skills" eyebrow="skills" title={t.sections.skills} intro={t.skills.intro}>
+  <dl class="divide-y divide-border border-y border-border">
+    {groups.map(({ data }) => (
+      <div class="grid gap-3 py-5 sm:grid-cols-3 sm:gap-6" data-reveal>
+        <dt class="text-sm font-medium text-fg">{data.label[locale]}</dt>
+        <dd class="sm:col-span-2">
+          <BadgeList items={data.items} label={data.label[locale]} />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Section>

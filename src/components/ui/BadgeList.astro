@@ -1,0 +1,19 @@
+---
+import Badge from './Badge.astro';
+
+interface Props {
+  items: readonly string[];
+  label: string;
+  class?: string;
+}
+
+const { items, label, class: className } = Astro.props;
+---
+
+<ul aria-label={label} class:list={['flex flex-wrap gap-1.5', className]}>
+  {items.map((item) => (
+    <li>
+      <Badge>{item}</Badge>
+    </li>
+  ))}
+</ul>

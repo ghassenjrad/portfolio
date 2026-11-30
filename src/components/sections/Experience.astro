@@ -1,0 +1,64 @@
+---
+import BadgeList from '@/components/ui/BadgeList.astro';
+import Period from '@/components/ui/Period.astro';
+import Section from '@/components/ui/Section.astro';
+import { type Locale, useTranslations } from '@/i18n';
+import { getExperiences } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const experiences = await getExperiences();
+---
+
+<Section id="experience" eyebrow="experience" title={t.sections.experience}>
+  <!-- A `git log --graph`-like timeline: one commit node per role, newest first. -->
+  <ol class="relative">
+    {experiences.map(({ data }, index) => (
+      <li class="relative pb-12 pl-8 last:pb-0" data-reveal>
+        {index < experiences.length - 1 && (
+          <span
+            class="absolute top-3 bottom-0 left-1.5 w-px -translate-x-1/2 bg-border"
+            aria-hidden="true"
+          />
+        )}
+        <span
+          class:list={[
+            'absolute top-1 left-0 size-3 rounded-full border-2',
+            index === 0 ? 'border-accent bg-accent' : 'border-border-strong bg-bg',
+          ]}
+          aria-hidden="true"
+        />
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Period period={data.period} locale={locale} />
+          <span class:list={['font-mono text-xs', index === 0 ? 'text-accent' : 'text-muted']}>
+            ({t.experience.kind[data.kind]})
+          </span>
+        </div>
+
+        <h3 class="mt-2 text-lg font-semibold text-fg">{data.role[locale]}</h3>
+        <p class="text-sm text-muted">
+          {data.company}
+          {data.group !== undefined && <> · {data.group}</>} · {data.location[locale]}
+        </p>
+
+        <p class="mt-4 leading-7 text-fg">
+          <span class="sr-only">{t.experience.context} : </span>
+          {data.context[locale]}
+        </p>
+
+        <ul class="prose-content mt-3" aria-label={t.experience.highlights}>
+          {data.highlights[locale].map((item) => (
+            <li class="text-sm leading-6 text-fg">{item}</li>
+          ))}
+        </ul>
+
+        <BadgeList items={data.stack} label={t.experience.stack} class="mt-4" />
+      </li>
+    ))}
+  </ol>
+</Section>

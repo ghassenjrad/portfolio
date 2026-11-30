@@ -1,0 +1,58 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Download from '@lucide/astro/icons/download';
+
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { homePath, type Locale, useTranslations } from '@/i18n';
+import { getProfile } from '@/lib/content';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getProfile();
+---
+
+<section
+  aria-labelledby="hero-title"
+  class="mx-auto max-w-content px-5 pt-16 pb-12 sm:px-6 sm:pt-24"
+>
+  <p class="font-mono text-sm text-muted" aria-hidden="true">
+    <span class="text-accent">$</span>
+    <span class="prompt-typing ms-2">whoami</span>
+    <span class="prompt-caret"></span>
+  </p>
+
+  <h1 id="hero-title" class="mt-4 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+    {SITE.author}
+  </h1>
+  <p class="mt-2 text-xl text-muted sm:text-2xl">{t.hero.role}</p>
+
+  <p class="mt-6 max-w-prose text-lg leading-8 text-fg">{profile.tagline[locale]}</p>
+
+  <p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted">
+    <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
+    <span class="sr-only">{t.hero.availabilityLabel} :</span>
+    {t.hero.availability.map((item, index) => (
+      <>
+        {index > 0 && <span aria-hidden="true">·</span>}
+        <span>{item}</span>
+      </>
+    ))}
+  </p>
+
+  <div class="mt-8 flex flex-wrap gap-3">
+    <ButtonLink href={homePath(locale, 'contact')}>
+      {t.hero.ctaContact}
+      <ArrowRight size={16} aria-hidden="true" />
+    </ButtonLink>
+    <ButtonLink href={SITE.cv} variant="secondary" download="CV-Ghassen-Jrad.pdf">
+      <Download size={16} aria-hidden="true" />
+      {t.hero.ctaCv}
+      <span class="font-mono text-xs text-muted">{t.hero.cvMeta}</span>
+    </ButtonLink>
+  </div>
+</section>

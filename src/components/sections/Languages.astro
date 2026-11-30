@@ -1,0 +1,24 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { type Locale, useTranslations } from '@/i18n';
+import { getLanguages } from '@/lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const languages = await getLanguages();
+---
+
+<Section id="languages" eyebrow="languages" title={t.sections.languages}>
+  <dl class="grid gap-4 sm:grid-cols-3" data-reveal>
+    {languages.map(({ data }) => (
+      <div class="rounded-lg border border-border bg-surface p-4">
+        <dt class="font-medium text-fg">{data.name[locale]}</dt>
+        <dd class="mt-1 font-mono text-xs text-muted">{data.level[locale]}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>
