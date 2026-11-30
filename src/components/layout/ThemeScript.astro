@@ -1,0 +1,20 @@
+---
+/**
+ * Runs before first paint (inline, render-blocking on purpose, ~200 bytes) so a stored theme
+ * choice is applied without a flash. Without a stored choice, CSS follows the system
+ * preference through `color-scheme: light dark`. Its SHA-256 is added to the CSP at build.
+ */
+---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
+    } catch {
+      /* storage unavailable: follow the system preference */
+    }
+  })();
+</script>

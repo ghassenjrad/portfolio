@@ -1,1 +1,92 @@
 @import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings:
+      'ss01' on,
+      'cv11' on;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Theme toggle needs JS: keep its box (no layout shift) but hide it without JS. */
+  html:not(.js) [data-requires-js] {
+    visibility: hidden;
+  }
+}
+
+@layer components {
+  /* Long-form text inside project pages. */
+  .prose-content {
+    @apply text-base leading-7 text-fg;
+  }
+  .prose-content p + p {
+    @apply mt-4;
+  }
+  .prose-content ul {
+    @apply mt-3 list-none space-y-2 pl-0;
+  }
+  .prose-content li {
+    @apply relative pl-5;
+  }
+  .prose-content li::before {
+    content: '';
+    @apply absolute top-3.5 left-0 h-px w-2.5 bg-accent;
+  }
+  .prose-content strong {
+    @apply font-semibold text-fg;
+  }
+}
+
+/* Scroll-reveal: progressive enhancement, CSS only, disabled with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+}

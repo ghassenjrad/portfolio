@@ -1,0 +1,25 @@
+---
+import { type Locale, useTranslations } from '@/i18n';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<footer class="mt-24 border-t border-border">
+  <div class="mx-auto flex max-w-content flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <p>{t.footer.rights}</p>
+    <p>
+      <a
+        href={SITE.repository}
+        class="font-mono text-xs underline decoration-border-strong underline-offset-4 hover:text-fg hover:decoration-accent"
+      >
+        {t.footer.source}
+      </a>
+    </p>
+  </div>
+</footer>

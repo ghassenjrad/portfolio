@@ -1,0 +1,80 @@
+---
+import { homePath, LOCALE_META, otherLocale, type Locale, useTranslations } from '@/i18n';
+
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  /** URL of this page in the other locale. */
+  alternatePath: string;
+}
+
+const { locale, alternatePath } = Astro.props;
+const t = useTranslations(locale);
+const target = otherLocale(locale);
+
+const links = [
+  { hash: 'about', label: t.nav.about },
+  { hash: 'experience', label: t.nav.experience },
+  { hash: 'projects', label: t.nav.projects },
+  { hash: 'skills', label: t.nav.skills },
+  { hash: 'contact', label: t.nav.contact },
+] as const;
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg">
+  <div class="mx-auto flex h-14 max-w-content items-center justify-between gap-4 px-5 sm:px-6">
+    <a
+      href={homePath(locale)}
+      class="font-mono text-sm font-medium tracking-tight text-fg hover:text-accent"
+    >
+      <span class="text-accent" aria-hidden="true">
+        ~/
+      </span>
+      ghassen-jrad
+    </a>
+
+    <nav aria-label={t.a11y.primaryNav} class="hidden md:block">
+      <ul class="flex items-center gap-1 text-sm">
+        {links.map((link) => (
+          <li>
+            <a
+              href={homePath(locale, link.hash)}
+              class="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-fg"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <a
+        href={alternatePath}
+        hreflang={LOCALE_META[target].htmlLang}
+        lang={LOCALE_META[target].htmlLang}
+        class="inline-flex h-9 items-center rounded-md px-2.5 font-mono text-xs font-medium text-muted transition-colors hover:bg-subtle hover:text-fg"
+      >
+        <span aria-hidden="true">{t.language.short}</span>
+        <span class="sr-only">{t.language.switchTo}</span>
+      </a>
+      <ThemeToggle label={t.theme.toggle} />
+    </div>
+  </div>
+
+  <nav aria-label={t.a11y.primaryNav} class="border-t border-border md:hidden">
+    <ul class="mx-auto flex max-w-content gap-1 overflow-x-auto px-3 py-1.5 text-sm scrollbar-none">
+      {links.map((link) => (
+        <li class="shrink-0">
+          <a
+            href={homePath(locale, link.hash)}
+            class="block rounded-md px-2 py-1.5 text-muted transition-colors hover:text-fg"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

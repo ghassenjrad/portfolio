@@ -1,0 +1,65 @@
+/*
+ * Design tokens: the single source of truth for colour, type, radius and layout.
+ *
+ * Colours are declared once with `light-dark(<light>, <dark>)`; the active pair is picked by
+ * `color-scheme`, which follows the system by default and is forced by `data-theme` once the
+ * visitor chooses a theme (see src/components/layout/ThemeScript.astro).
+ * `@theme inline` maps them to Tailwind utilities (bg-bg, text-muted, border-border, text-accent…).
+ * Tailwind's default palette is removed, so components cannot use raw colours.
+ *
+ * Contrast (WCAG 2.2 AA) is verified by `pnpm check:contrast` (scripts/check-contrast.ts).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --c-bg: light-dark(#fafafa, #0a0a0b);
+  --c-surface: light-dark(#ffffff, #111113);
+  --c-subtle: light-dark(#f4f4f5, #18181b);
+  --c-fg: light-dark(#18181b, #ededef);
+  --c-muted: light-dark(#52525b, #a1a1aa);
+  --c-border: light-dark(#e4e4e7, #27272a);
+  --c-border-strong: light-dark(#d4d4d8, #3f3f46);
+  --c-accent: light-dark(#047857, #34d399);
+  --c-accent-fg: light-dark(#ffffff, #04291c);
+  --c-accent-soft: light-dark(#ecfdf5, #0b2a20);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme {
+  /* Drop Tailwind's default palette: only the semantic colours below are available. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --container-content: 46rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-subtle: var(--c-subtle);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-border: var(--c-border);
+  --color-border-strong: var(--c-border-strong);
+  --color-accent: var(--c-accent);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-accent-soft: var(--c-accent-soft);
+}

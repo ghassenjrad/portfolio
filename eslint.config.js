@@ -30,6 +30,13 @@ export default defineConfig(
     languageOptions: {
       parserOptions: { projectService: false, project: './tsconfig.json' },
     },
+    rules: {
+      // Astro types every template node as `JSX.Element = HTMLElement | any` (astro/astro-jsx.d.ts),
+      // so any `.map(() => <li />)` in a template is reported as returning `any`. This is a
+      // limitation of Astro's JSX typings, not of our code. Scoped to .astro files only; every
+      // other no-unsafe-* rule stays enabled.
+      '@typescript-eslint/no-unsafe-return': 'off',
+    },
   },
   {
     rules: {

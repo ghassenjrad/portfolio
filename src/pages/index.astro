@@ -1,16 +1,15 @@
 ---
-import '@/styles/global.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations('fr');
 ---
 
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ghassen Jrad</title>
-  </head>
-  <body>
-    <main>
-      <h1>Ghassen Jrad</h1>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  locale="fr"
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  alternates={{ fr: '/', en: '/en/' }}
+>
+  <h1 class="mx-auto max-w-content px-6 py-24 text-4xl font-semibold">Ghassen Jrad</h1>
+</BaseLayout>

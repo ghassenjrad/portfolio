@@ -4,6 +4,8 @@
   "exclude": ["dist", "node_modules", "deploy"],
   "compilerOptions": {
     "verbatimModuleSyntax": true,
+    "jsx": "preserve",
+    "jsxImportSource": "astro",
     "noPropertyAccessFromIndexSignature": true,
     "baseUrl": ".",
     "paths": {
