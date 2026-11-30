@@ -132,18 +132,20 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
+            'dist/**/*.html'
             --offline --include-fragments --index-files index.html
-            --root-dir "${{ github.workspace }}/dist"
-            --no-progress 'dist/**/*.html'
+            --root-dir "${{ github.workspace }}/dist" --no-progress
           fail: true
       - name: External links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
+          # --root-dir turns root-relative links into file:// URLs, which --scheme https then
+          # skips (they are checked offline above); without it lychee reports them as errors.
           # LinkedIn answers bots with HTTP 999; the site's own URLs are covered offline above.
           args: >-
+            'dist/**/*.html' --root-dir "${{ github.workspace }}/dist"
             --scheme https --no-progress --max-retries 3 --accept 200,206,429
             --exclude 'linkedin\.com' --exclude '^${{ env.SITE_URL }}'
-            'dist/**/*.html'
           fail: true
 
   iac:
