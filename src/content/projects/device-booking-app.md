@@ -39,7 +39,7 @@ stack: [NestJS, React, TypeScript, PostgreSQL, Nodemailer, OneSignal]
 ---
 
 ```mermaid
-flowchart LR
+flowchart TB
   user([Internal users]) --> web[React frontend]
   web -->|REST| api[NestJS API]
   api --> db[(PostgreSQL)]

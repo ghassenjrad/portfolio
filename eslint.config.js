@@ -36,6 +36,9 @@ export default defineConfig(
       // limitation of Astro's JSX typings, not of our code. Scoped to .astro files only; every
       // other no-unsafe-* rule stays enabled.
       '@typescript-eslint/no-unsafe-return': 'off',
+      // Horizontally scrollable regions (wide diagrams) must be keyboard-focusable
+      // (axe `scrollable-region-focusable`, WCAG 2.1.1). Allow tabindex on labelled regions.
+      'astro/jsx-a11y/no-noninteractive-tabindex': ['error', { roles: ['tabpanel', 'region'] }],
     },
   },
   {

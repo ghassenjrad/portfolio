@@ -44,7 +44,7 @@ stack: [OVHcloud, GitLab CI, Docker, Kubernetes, Terraform, Helm, Grafana]
 ---
 
 ```mermaid
-flowchart LR
+flowchart TB
   dev([Developer]) -->|git push| repo[GitLab repository]
   repo --> ci[GitLab CI pipeline]
   ci --> runner[GitLab Runners]

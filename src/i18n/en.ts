@@ -70,6 +70,7 @@ export const en = {
     confidential: 'Company project: the description stays generic for confidentiality.',
     period: 'Period',
     organization: 'Setting',
+    next: 'Next project',
   },
   skills: {
     intro: 'The tools and technologies I work with, grouped by area.',

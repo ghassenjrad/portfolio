@@ -129,3 +129,39 @@
     opacity: 0;
   }
 }
+
+/*
+ * Architecture diagrams (see src/lib/diagram.ts). These rules replace the <style> block that
+ * beautiful-mermaid embeds, so the SVG carries no inline styles and follows the active theme.
+ */
+.diagram svg {
+  --bg: var(--c-bg);
+  --fg: var(--c-fg);
+  --accent: var(--c-accent);
+  --_text: var(--fg);
+  --_text-sec: color-mix(in srgb, var(--fg) 60%, var(--bg));
+  --_text-muted: color-mix(in srgb, var(--fg) 40%, var(--bg));
+  --_text-faint: color-mix(in srgb, var(--fg) 25%, var(--bg));
+  --_line: color-mix(in srgb, var(--fg) 50%, var(--bg));
+  --_arrow: var(--accent);
+  --_node-fill: var(--c-surface);
+  --_node-stroke: var(--c-border-strong);
+  --_group-fill: var(--bg);
+  --_group-hdr: var(--c-subtle);
+  --_inner-stroke: var(--c-border);
+  --_key-badge: var(--c-subtle);
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Native size (readable text); scrolls horizontally on phones, scales down only from sm up. */
+@media (width >= 40rem) {
+  .diagram svg {
+    max-width: 100%;
+  }
+}
+
+.diagram text {
+  font-family: var(--font-sans);
+}

@@ -31,7 +31,7 @@ stack: [Node.js, Express, React, SQLite, form-js, REST]
 ---
 
 ```mermaid
-flowchart LR
+flowchart TB
   user([Admin and respondents]) --> ui[React interface]
   ui --> formjs[form-js editor and viewer]
   ui -->|REST| api[Node.js / Express API]

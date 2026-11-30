@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+import ProjectPage from '@/components/ProjectPage.astro';
+import { getProjectPaths } from '@/lib/project-paths';
+
+export const getStaticPaths = (() => getProjectPaths()) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { project, next } = Astro.props;
+---
+
+<ProjectPage locale="en" project={project} next={next} />

@@ -35,7 +35,7 @@ stack: [VMware ESXi, PowerShell, Kubernetes, Docker, DeathStarBench]
 ---
 
 ```mermaid
-flowchart LR
+flowchart TB
   ps[PowerShell scripts] -->|provision| esxi
   subgraph esxi [VMware ESXi 8.0.3]
     subgraph k8s [Kubernetes cluster]

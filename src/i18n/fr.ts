@@ -69,6 +69,7 @@ export const fr = {
     confidential: 'Projet en entreprise : la description reste générique par confidentialité.',
     period: 'Période',
     organization: 'Cadre',
+    next: 'Projet suivant',
   },
   skills: {
     intro: 'Les outils et technologies que j’utilise, regroupés par domaine.',

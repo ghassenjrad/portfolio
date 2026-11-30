@@ -36,7 +36,7 @@ stack: [HCP Vault, Kubernetes]
 ---
 
 ```mermaid
-flowchart LR
+flowchart TB
   ops([Platform team]) -->|manages secrets| vault
   subgraph cluster [Kubernetes cluster]
     vault[(HCP Vault)]
