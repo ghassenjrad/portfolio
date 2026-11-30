@@ -10,3 +10,8 @@ allowBuilds:
   esbuild: true
   lefthook: true
   sharp: true
+
+# Security overrides for vulnerable transitive dev dependencies (pnpm audit).
+overrides:
+  fflate@>=0.7.0 <0.7.5: ^0.7.5 # GHSA-px8p-9vwx-vf98, via satori
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1 # GHSA-g3hv-75wg-m249, via eslint-plugin-jsx-a11y-x
