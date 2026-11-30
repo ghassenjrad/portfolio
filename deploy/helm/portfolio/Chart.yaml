@@ -1,0 +1,14 @@
+apiVersion: v2
+name: portfolio
+description: Static personal site of Ghassen Jrad, served by unprivileged nginx.
+type: application
+version: 0.1.0
+appVersion: '1.0.0'
+kubeVersion: '>=1.27.0-0'
+home: https://ghassen-jrad.pages.dev
+maintainers:
+  - name: Ghassen Jrad
+keywords:
+  - astro
+  - nginx
+  - static-site

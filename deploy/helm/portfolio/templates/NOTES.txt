@@ -1,0 +1,9 @@
+{{ include "portfolio.fullname" . }} deployed ({{ .Values.replicaCount }} replica(s)).
+
+{{- if .Values.ingress.enabled }}
+URL: http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/
+{{- else }}
+Local access:
+  kubectl port-forward svc/{{ include "portfolio.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+  open http://localhost:8080/
+{{- end }}
