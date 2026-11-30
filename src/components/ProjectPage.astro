@@ -122,7 +122,7 @@ const lists = [
               class="diagram overflow-x-auto rounded-lg border border-border bg-bg p-2"
               tabindex="0"
               role="region"
-              aria-labelledby="architecture-title"
+              aria-labelledby={`diagram-${project.id}-title`}
               set:html={diagram}
             />
             <figcaption class="mt-2 text-xs text-muted">{t.projects.architectureNote}</figcaption>
