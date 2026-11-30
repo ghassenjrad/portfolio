@@ -1,11 +1,16 @@
 // @ts-check
 import js from '@eslint/js';
 import astro from 'eslint-plugin-astro';
-import { defineConfig } from 'eslint/config';
+import { fileURLToPath } from 'node:url';
+
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+const gitignore = fileURLToPath(new URL('.gitignore', import.meta.url));
+
 export default defineConfig(
+  includeIgnoreFile(gitignore, 'Imported .gitignore patterns'),
   {
     ignores: ['dist/', '.astro/', 'node_modules/', 'coverage/', '.lighthouseci/', 'deploy/'],
   },

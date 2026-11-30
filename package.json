@@ -12,14 +12,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/postbuild.ts",
     "preview": "astro preview",
+    "serve": "node scripts/serve.ts",
     "astro": "astro",
     "typecheck": "astro check",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "screenshots": "node scripts/screenshots.ts",
     "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run build",
     "prepare": "lefthook install"
   },
