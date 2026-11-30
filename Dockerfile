@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1.12
 #
 # Multi-stage build: Node builds the static site, unprivileged nginx serves it.
+# Runtime: nginx mainline, alpine-slim variant (no njs/xslt/image modules, smaller attack surface).
 # The build stage runs on the native build platform (the output is platform-independent),
 # so multi-arch images (amd64/arm64) only differ by their nginx base layer.
 #
@@ -8,7 +9,7 @@
 #   docker run --rm -p 8080:8080 --read-only --tmpfs /tmp portfolio
 
 ARG NODE_IMAGE=node:24.22.3-alpine3.23@sha256:3946fb783fdce8a2812136ea694bc95c698c4f4096f3fd18568dc27a8ac389dc
-ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.31.7-alpine-slim@sha256:a8cb0f33d51fa107c96fd2bd3a71aaf564ec131e9d2bdf8700944f0ed8b170d7
 
 # ---------------------------------------------------------------------------- build
 FROM --platform=$BUILDPLATFORM ${NODE_IMAGE} AS build
