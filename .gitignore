@@ -1,0 +1,27 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+
+# tooling output
+.lighthouseci/
+coverage/
+playwright-report/
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# private source material (original CV, raw photo)
+docs/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/

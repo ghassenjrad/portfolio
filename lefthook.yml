@@ -1,0 +1,20 @@
+# https://lefthook.dev/configuration/
+pre-commit:
+  parallel: true
+  jobs:
+    - name: prettier
+      glob: '*.{astro,ts,js,mjs,json,md,css,yml,yaml}'
+      run: pnpm exec prettier --check {staged_files}
+    - name: eslint
+      glob: '*.{astro,ts,js,mjs}'
+      run: pnpm exec eslint --max-warnings=0 {staged_files}
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: pnpm run typecheck

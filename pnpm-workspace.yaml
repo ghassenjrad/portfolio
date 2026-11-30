@@ -1,0 +1,12 @@
+# pnpm settings (pnpm >= 10 reads its settings from this file).
+
+# Supply-chain hardening: refuse versions published less than 3 days ago.
+minimumReleaseAge: 4320
+saveExact: true
+engineStrict: true
+
+# Only these packages may run install scripts.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  sharp: true
