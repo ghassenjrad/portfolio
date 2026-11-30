@@ -1,8 +1,6 @@
-<!-- TODO(placeholder): replace `ghassen-jrad/portfolio` with the real GitHub owner/repo. -->
+# Ghassen Jrad · personal site & portfolio
 
-# ghassen-jrad.dev · personal site & portfolio
-
-[![CI/CD](https://github.com/ghassen-jrad/portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ghassen-jrad/portfolio/actions/workflows/ci.yml)
+[![CI/CD](https://github.com/ghassenjrad/portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ghassenjrad/portfolio/actions/workflows/ci.yml)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-100%20%C2%B7%20100%20%C2%B7%20100%20%C2%B7%20100-047857)](#quality-gates)
 [![License: MIT](https://img.shields.io/badge/code-MIT-047857)](LICENSE)
 [![Renovate](https://img.shields.io/badge/renovate-enabled-047857?logo=renovatebot)](.github/renovate.json)

@@ -51,7 +51,7 @@ of the owner).
 - `src/components/`: `layout/` (header, footer, SEO, theme), `sections/` (home), `ui/` (atoms),
   `HomePage`, `ProjectPage`, `NotFoundPage`. Pages in `src/pages/` are thin wrappers.
 - `src/lib/`: content accessors, `diagram.ts` (Mermaid → CSP-safe SVG), `og.ts` (Satori),
-  `jsonld.ts`, `site.ts` (identity, links, placeholders marked `TODO(placeholder)`).
+  `jsonld.ts`, `site.ts` (identity and links).
 - `scripts/security-headers.ts` is the single source of HTTP headers for Cloudflare and nginx.
 
 ## Rules

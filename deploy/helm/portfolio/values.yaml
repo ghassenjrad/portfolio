@@ -4,7 +4,7 @@
 replicaCount: 2
 
 image:
-  repository: ghcr.io/ghassen-jrad/portfolio # TODO(placeholder): real GitHub owner
+  repository: ghcr.io/ghassenjrad/portfolio
   # Defaults to the chart appVersion. Prefer pinning a digest in real deployments.
   tag: ''
   digest: ''
