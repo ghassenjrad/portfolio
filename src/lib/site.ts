@@ -17,3 +17,6 @@ export const SITE = {
    */
   emailParts: { user: '8374darjg', domain: 'moc.liamg' },
 } as const;
+
+/** Open Graph image size (px). */
+export const OG_SIZE = { width: 1200, height: 630 } as const;

@@ -3,21 +3,25 @@ import { Font } from 'astro:assets';
 
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
+import Seo from '@/components/layout/Seo.astro';
 import ThemeScript from '@/components/layout/ThemeScript.astro';
-import { LOCALE_META, type Locale, useTranslations } from '@/i18n';
+import { LOCALE_META, type Locale, otherLocale, useTranslations } from '@/i18n';
 import '@/styles/global.css';
 
 interface Props {
   locale: Locale;
   title: string;
   description: string;
-  /** Path of this page in each locale, used for the language switch and hreflang. */
+  /** Path of this page in each locale, used for the language switch, canonical and hreflang. */
   alternates: Record<Locale, string>;
+  ogImage: string;
+  type?: 'website' | 'article' | 'profile' | undefined;
+  noindex?: boolean | undefined;
+  jsonLd?: Record<string, unknown> | undefined;
 }
 
-const { locale, title, description, alternates } = Astro.props;
+const { locale, title, description, alternates, ogImage, type, noindex, jsonLd } = Astro.props;
 const t = useTranslations(locale);
-const alternatePath = locale === 'fr' ? alternates.en : alternates.fr;
 ---
 
 <!doctype html>
@@ -28,10 +32,24 @@ const alternatePath = locale === 'fr' ? alternates.en : alternates.fr;
     <ThemeScript />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Ghassen Jrad" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" />
-    <slot name="head" />
+    <Seo
+      locale={locale}
+      title={title}
+      description={description}
+      alternates={alternates}
+      ogImage={ogImage}
+      type={type}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
   </head>
   <body class="flex flex-col">
     <a
@@ -40,7 +58,7 @@ const alternatePath = locale === 'fr' ? alternates.en : alternates.fr;
     >
       {t.a11y.skipToContent}
     </a>
-    <Header locale={locale} alternatePath={alternatePath} />
+    <Header locale={locale} alternatePath={alternates[otherLocale(locale)]} />
     <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>

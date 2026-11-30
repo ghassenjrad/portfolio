@@ -1,3 +1,4 @@
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -19,6 +20,12 @@ export default defineConfig({
     defaultLocale: DEFAULT_LOCALE,
     routing: { prefixDefaultLocale: false },
   },
+  integrations: [
+    sitemap({
+      // Error pages are not content.
+      filter: (page) => !new URL(page).pathname.endsWith('/404/'),
+    }),
+  ],
   fonts: [
     {
       provider: fontProviders.local(),

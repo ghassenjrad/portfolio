@@ -9,6 +9,7 @@ import Projects from '@/components/sections/Projects.astro';
 import Skills from '@/components/sections/Skills.astro';
 import { homePath, type Locale, useTranslations } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { personJsonLd } from '@/lib/jsonld';
 
 interface Props {
   locale: Locale;
@@ -16,6 +17,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const site = Astro.site;
+if (site === undefined) throw new Error('`site` must be set in astro.config.ts');
+const jsonLd = await personJsonLd(locale, site);
 ---
 
 <BaseLayout
@@ -23,6 +27,9 @@ const t = useTranslations(locale);
   title={t.meta.homeTitle}
   description={t.meta.homeDescription}
   alternates={{ fr: homePath('fr'), en: homePath('en') }}
+  ogImage={`/og/${locale}.png`}
+  type="profile"
+  jsonLd={jsonLd}
 >
   <Hero locale={locale} />
   <About locale={locale} />

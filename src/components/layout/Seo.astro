@@ -1,0 +1,56 @@
+---
+import { LOCALE_META, type Locale, LOCALES, otherLocale } from '@/i18n';
+import { OG_SIZE } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternates: Record<Locale, string>;
+  /** Path of the generated OG image, e.g. "/og/fr.png". */
+  ogImage: string;
+  type?: 'website' | 'article' | 'profile' | undefined;
+  noindex?: boolean | undefined;
+  /** Structured data, serialised as JSON-LD. */
+  jsonLd?: Record<string, unknown> | undefined;
+}
+
+const {
+  locale,
+  title,
+  description,
+  alternates,
+  ogImage,
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const site = Astro.site;
+if (site === undefined) throw new Error('`site` must be set in astro.config.ts');
+
+const absolute = (path: string): string => new URL(path, site).href;
+const canonical = absolute(alternates[locale]);
+---
+
+<link rel="canonical" href={canonical} />
+{LOCALES.map((l) => (
+  <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={absolute(alternates[l])} />
+))}
+<link rel="alternate" hreflang="x-default" href={absolute(alternates.fr)} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Ghassen Jrad" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+<meta property="og:locale:alternate" content={LOCALE_META[otherLocale(locale)].ogLocale} />
+<meta property="og:image" content={absolute(ogImage)} />
+<meta property="og:image:width" content={String(OG_SIZE.width)} />
+<meta property="og:image:height" content={String(OG_SIZE.height)} />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+
+{jsonLd !== undefined && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
