@@ -1,0 +1,15 @@
+polytech-nantes:
+  school: Polytech Nantes
+  location: { fr: 'Nantes, France', en: 'Nantes, France' }
+  degree:
+    fr: Diplôme d’ingénieur en informatique
+    en: Master’s-level engineering degree in computer science
+  years: { start: 2023, end: 2026 }
+
+polytechnique-sousse:
+  school: École Polytechnique de Sousse
+  location: { fr: 'Sousse, Tunisie', en: 'Sousse, Tunisia' }
+  degree:
+    fr: Cycle préparatoire intégré, Modélisation et Technologies de l’Information et de la Communication (MTIC)
+    en: Integrated preparatory cycle, Modelling and Information and Communication Technologies (MTIC)
+  years: { start: 2021, end: 2023 }

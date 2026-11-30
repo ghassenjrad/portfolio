@@ -1,0 +1,101 @@
+# Professional experience, newest first is computed from `period.start`.
+# Source of truth: the CV. Geoptis entries stay generic (no internal names, hosts or topology).
+geoptis:
+  company: Geoptis
+  group: Groupe La Poste
+  location: { fr: Paris, en: Paris }
+  role:
+    fr: Développeur DevOps (alternance)
+    en: DevOps Developer (work-study)
+  kind: work-study
+  period: { start: 2025-10, end: 2026-09 }
+  context:
+    fr: Équipe R&D de 8 personnes qui développe une plateforme cartographique et de datavisualisation fondée sur une architecture micro-services conteneurisée.
+    en: Eight-person R&D team building a mapping and data-visualisation platform on a containerised microservices architecture.
+  highlights:
+    fr:
+      - Pilotage de la migration de l’infrastructure vers OVHcloud.
+      - Nettoyage, optimisation et administration avancée du GitLab de l’entreprise (Runners, Container Registries).
+      - Création et optimisation de pipelines GitLab CI pour construire les images Docker et publier les packages.
+      - Évolution d’une infrastructure Kubernetes et Docker en Infrastructure as Code (Terraform, Helm).
+      - Supervision de l’infrastructure et des applications avec Grafana, avec des alertes pour anticiper les incidents.
+      - 'Administration OVHcloud et sécurité : DNS, certificats SSL/TLS, pare-feu et contrôle des accès réseau.'
+      - Intégration de HCP Vault sur Kubernetes pour centraliser les secrets et les injecter de façon contrôlée dans les applications.
+    en:
+      - Led the migration of the infrastructure to OVHcloud.
+      - Cleaned up, optimised and administered the company GitLab instance (Runners, Container Registries).
+      - Built and optimised GitLab CI pipelines that build Docker images and publish packages.
+      - Evolved a Kubernetes and Docker infrastructure as code (Terraform, Helm).
+      - Set up monitoring of infrastructure and applications in Grafana, with alerts to anticipate incidents.
+      - 'OVHcloud administration and security: DNS, SSL/TLS certificates, firewall and network access control.'
+      - Integrated HCP Vault on Kubernetes to centralise secrets and inject them into applications in a controlled way.
+  stack:
+    - Kubernetes
+    - Docker
+    - GitLab CI
+    - ArgoCD
+    - Terraform
+    - Helm
+    - Prometheus
+    - Grafana
+    - HCP Vault
+    - OVHcloud
+    - TypeScript
+    - PostgreSQL
+
+imt-atlantique:
+  company: IMT Atlantique
+  location: { fr: Nantes, en: Nantes }
+  role:
+    fr: Stagiaire, plateforme de test Kubernetes
+    en: Intern, Kubernetes test platform
+  kind: internship
+  period: { start: 2025-06, end: 2025-09 }
+  context:
+    fr: Laboratoire de recherche. Objectif, évaluer les performances d’un ordonnanceur Kubernetes développé dans le cadre d’une thèse.
+    en: Research lab. Goal, benchmark a Kubernetes scheduler developed as part of a PhD thesis.
+  highlights:
+    fr:
+      - Adaptation de scripts PowerShell pour déployer une plateforme virtualisée sous VMware ESXi 8.0.3.
+      - Tests des fonctionnalités RAPL sur VMware.
+      - Déploiement de l’application de benchmark DeathStarBench (social network, hotel reservation) sur un cluster Kubernetes.
+      - Mise en place, avec un doctorant, d’un injecteur de charge simulant des utilisateurs.
+    en:
+      - Adapted PowerShell scripts to deploy a virtualised platform on VMware ESXi 8.0.3.
+      - Tested RAPL features on VMware.
+      - Deployed the DeathStarBench benchmark suite (social network, hotel reservation) on a Kubernetes cluster.
+      - Built, with a PhD student, a load injector that simulates users.
+  stack:
+    - PowerShell
+    - VMware ESXi
+    - Kubernetes
+    - Docker
+
+proxym:
+  company: Proxym
+  location: { fr: 'Sousse, Tunisie', en: 'Sousse, Tunisia' }
+  role:
+    fr: Stagiaire, développement web et gestion de projet
+    en: Intern, web development and project management
+  kind: internship
+  period: { start: 2024-07, end: 2024-08 }
+  context:
+    fr: Entreprise de services numériques. Développement d’une application web de gestion des réservations de dispositifs de test.
+    en: Digital services company. Built a web application to manage bookings of test devices.
+  highlights:
+    fr:
+      - Système de réservation pour plus de 50 utilisateurs internes.
+      - −30 % de temps de gestion manuelle des réservations grâce à l’automatisation.
+      - Réinitialisation du mot de passe par email (Nodemailer), qui réduit les tickets d’assistance.
+      - Début d’intégration d’un système de notifications (OneSignal).
+    en:
+      - Booking system serving more than 50 internal users.
+      - −30% time spent on manual booking management thanks to automation.
+      - Password reset by email (Nodemailer), reducing support tickets.
+      - Started integrating a notification system (OneSignal).
+  stack:
+    - NestJS
+    - React
+    - TypeScript
+    - PostgreSQL
+    - Nodemailer

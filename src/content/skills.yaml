@@ -1,0 +1,30 @@
+# Skills grouped by area, exactly as listed in the CV. No levels or percentages on purpose.
+devops-cloud:
+  order: 1
+  label: { fr: DevOps & Cloud, en: DevOps & Cloud }
+  items: [Kubernetes, Docker, GitLab CI/CD, OVHcloud, HCP Vault, VMware, Linux, Bash, PowerShell]
+
+iac-gitops:
+  order: 2
+  label: { fr: IaC & GitOps, en: IaC & GitOps }
+  items: [Terraform, Helm, ArgoCD]
+
+monitoring:
+  order: 3
+  label: { fr: Monitoring & Data, en: Monitoring & Data }
+  items: [Prometheus, Grafana, R (notions), Matlab (notions)]
+
+languages:
+  order: 4
+  label: { fr: Langages, en: Programming languages }
+  items: [Python, Java, C, C++, OCaml]
+
+web:
+  order: 5
+  label: { fr: Web, en: Web }
+  items: [TypeScript, JavaScript, React, NestJS, Node.js, HTML, CSS]
+
+databases:
+  order: 6
+  label: { fr: Bases de données, en: Databases }
+  items: [PostgreSQL, MySQL, SQLite, MongoDB]

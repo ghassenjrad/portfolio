@@ -1,0 +1,20 @@
+# Hero tagline and "About" section. Source of truth: the CV (profile, experience, hobbies).
+main:
+  tagline:
+    fr: J’automatise, je déploie et je supervise des plateformes cloud-native, de la pipeline CI/CD au cluster Kubernetes.
+    en: I automate, deploy and monitor cloud-native platforms, from the CI/CD pipeline to the Kubernetes cluster.
+  about:
+    fr:
+      - >-
+        Ingénieur diplômé de Polytech Nantes, j’ai passé un an en alternance comme développeur DevOps chez Geoptis (Groupe La Poste), au sein d’une équipe R&D de huit personnes qui développe une plateforme cartographique et de datavisualisation en micro-services.
+      - >-
+        J’y ai travaillé sur toute la chaîne de livraison : migration de l’infrastructure vers OVHcloud, pipelines GitLab CI, Kubernetes et Helm, Infrastructure as Code avec Terraform, supervision avec Grafana et gestion des secrets avec HCP Vault. Avant cela, j’ai déployé une plateforme de test Kubernetes dans un laboratoire de recherche de l’IMT Atlantique et développé des applications web full-stack.
+      - >-
+        Je recherche aujourd’hui mon premier CDI d’ingénieur DevOps et je suis disponible immédiatement. En dehors du travail, je joue au handball, six ans au club de la JSK et aujourd’hui dans l’équipe de Polytech Nantes.
+    en:
+      - >-
+        I graduated as an engineer from Polytech Nantes after a one-year work-study placement as a DevOps developer at Geoptis (La Poste Group), in an eight-person R&D team building a microservices-based mapping and data-visualisation platform.
+      - >-
+        There I worked across the whole delivery chain: migrating the infrastructure to OVHcloud, GitLab CI pipelines, Kubernetes and Helm, Infrastructure as Code with Terraform, monitoring with Grafana and secrets management with HCP Vault. Before that, I deployed a Kubernetes test platform in an IMT Atlantique research lab and built full-stack web applications.
+      - >-
+        I am now looking for my first permanent DevOps engineering role and can start immediately. Away from the keyboard I play handball, six years at the JSK club and now on the Polytech Nantes team.

@@ -1,0 +1,14 @@
+french:
+  order: 1
+  name: { fr: Français, en: French }
+  level: { fr: C2, en: C2 }
+
+english:
+  order: 2
+  name: { fr: Anglais, en: English }
+  level: { fr: B2 (TOEIC 840), en: B2 (TOEIC 840) }
+
+arabic:
+  order: 3
+  name: { fr: Arabe, en: Arabic }
+  level: { fr: Langue maternelle, en: Native }
